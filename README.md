@@ -9,23 +9,28 @@ Objetos, que pueden ser Armas (con daño base) o Pociones (restauran vida y se c
 
 Hasta tres personajes pueden formar un Equipo para entrar a una Mazmorra. Un personaje puede cambiar de equipo, y el equipo se disuelve al terminar la mazmorra sin que desaparezcan los personajes. Los Enemigos (Orco, Dragón) también tienen vida y nivel y atacan, pero no tienen inventario ni pertenecen a equipos. Cada mazmorra registra el historial de combates: quién atacó a quién y cuánto daño causó.
 
-a) Clasifique cada término como clase, atributo o comportamiento (método). Justifique en una línea solo los que considere ambiguos.
-| Término   | Clase / Atributo / Método | Justificación (si es ambiguo) |
-|-----------|---------------------------|-------------------------------|
-| Jugador   |                           |                               |
-| Nombre    |                           |                               |
-| Daño      |                           |                               |
-| Equipo    |                           |                               |
-| Poción    |                           |                               |
-| Mazmorra  |                           |                               |
-| Fuerza    |                           |                               |
-| Historial |                           |                               |
-| Enemigo   |                           |                               |
-| Capacidad |                           |                               |
+**a) Clasifique cada término como clase, atributo o comportamiento (método). Justifique en una línea solo los que considere ambiguos.**
 
-b) Personaje y Enemigo comparten varios atributos y comportamientos. ¿Propondría una jerarquía que los relacione? Decida, justifique con un criterio de herencia y señale qué elementos serían abstractos.
+| Término   | Clase / Atributo / Método | Justificación (si es ambiguo)                                     |
+|-----------|---------------------------|-------------------------------------------------------------------|
+| Jugador   | Clase                     | Como tal, no es el jugador a quien modelaremos, sino al Personaje |
+| Nombre    | Atributo                  | -                                                                 |
+| Daño      | Método                    | Puede ser daño recibido o daño al atacar                          |
+| Equipo    | Clase                     | -                                                                 |
+| Poción    | Clase                     | -                                                                 |
+| Mazmorra  | Clase                     | -                                                                 |
+| Fuerza    | Atributo                  | -                                                                 |
+| Historial | Atributo                  | -                                                                 |
+| Enemigo   | Clase                     | -                                                                 |
+| Capacidad | Atributo                  | -                                                                 |
 
-c) El enunciado tiene al menos una ambigüedad. Identifíquela, diga cómo la interpreta y cómo afecta su diseño.
+**b) Personaje y Enemigo comparten varios atributos y comportamientos. ¿Propondría una jerarquía que los relacione? Decida, justifique con un criterio de herencia y señale qué elementos serían abstractos.**
+
+Propondría una superclase llamada "Ente" que englobe a las clases abstractas "Personaje" y "Enemigo". "Ente" es un Personaje, o también es un Enemigo. El elemento abstracto sería "atacar", ya que cada Ente realiza un ataque distinto (el Guerrero ataca con espadas, el Mago con hechizos, el Arquero con su nivel de puntería, etcétera). 
+
+**c) El enunciado tiene al menos una ambigüedad. Identifíquela, diga cómo la interpreta y cómo afecta su diseño.**
+
+No hay manera de saber el cálculo de daño por ataque de cada enemigo. Tendría que asignar una fórmula propia para calcular el ataque de cada enemigo.
 
 ## Sección 2. Diseño
 Diseñe el diagrama clases del enunciado de la Sección I. Debe incluir como mínimo:
@@ -38,6 +43,12 @@ multiplicidades.
 método sobrecargado señalado con una nota.
 - Las clases agrupadas en al menos dos paquetes.
 - Justifique por qué eligió agregación o composición entre Inventario y Objeto.
+
+### Diagrama UML
+(Aquí va a ir la imagen del diagrama UML)
+
+### Justificación de agregación entre Inventario y Objeto
+Si el inventario deja de existir, los objetos siguen existiendo (caen al suelo de mapa).
 
 ## Sección 3. Implementación del proyecto en Java
 Implemente en Java la solución que analizó en las sesiones previas y que representó en el diagrama de clases de la Sección II. El proyecto debe ser un programa de consola que modele el videojuego “Crónicas de Ébano” y demuestre, mediante una clase principal y pruebas unitarias, que su diseño funciona.
