@@ -19,7 +19,24 @@ public class Arma extends Objeto {
         this.danoBase = danoBase;
     }
 
-    public void usar(Personaje personaje) {
+    public void usar(Personaje personaje) throws IllegalArgumentException {
+        if(personaje == null) {
+            throw new IllegalArgumentException("Personaje no válido");
+        }
 
+        if(!personaje.estaVivo()) {
+            throw new IllegalArgumentException("Personaje muerto. Use otro");
+        }
+
+        if(personaje.tieneInventario()) {
+            throw new IllegalArgumentException("El personaje no tiene inventario");
+        }
+    }
+
+    @Override
+    public String toString() {
+        return "Arma: " + this.getNombre()
+                + ". Daño base: " + this.danoBase
+                + ". Peso: " + this.getPeso();
     }
 }

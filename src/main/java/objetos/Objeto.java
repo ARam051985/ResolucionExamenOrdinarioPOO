@@ -15,7 +15,7 @@ public abstract class Objeto {
     public int getPeso() {return this.peso;}
 
     public void setNombre(String nombre) throws IllegalArgumentException {
-        if(nombre.isBlank() || nombre == null) {
+        if(nombre == null || nombre.isBlank()) {
             throw new IllegalArgumentException("Pon un nombre");
         }
         this.nombre = nombre;
@@ -29,4 +29,10 @@ public abstract class Objeto {
     }
 
     public abstract void usar(Personaje personaje);
+
+    @Override
+    public String toString() {
+        return "Nombre: " + this.nombre
+                + ". Peso: " + this.peso + ".";
+    }
 }

@@ -8,7 +8,7 @@ public class Inventario {
     private int capacidadMaxima;
     private final List<Objeto> objetos = new ArrayList<>();
 
-    public Inventario(int capcidadMaxima) {
+    public Inventario(int capacidadMaxima) {
         setCapacidadMaxima(capacidadMaxima);
     }
 
@@ -19,7 +19,7 @@ public class Inventario {
 
     public void setCapacidadMaxima(int capacidadMaxima) throws IllegalArgumentException {
         if(capacidadMaxima <= 0) {
-            throw new IllegalArgumentException("Capacidad máxina no válida");
+            throw new IllegalArgumentException("Capacidad máxima no válida");
         }
         this.capacidadMaxima = capacidadMaxima;
     }
@@ -28,7 +28,7 @@ public class Inventario {
         if(objeto == null) {
             throw new IllegalArgumentException("No puedes pasar un objeto nulo");
         }
-        if(consultarCapacidad() + objeto.getPeso() > capacidadMaxima) {
+        if(consultarCapacidad() + objeto.getPeso() > this.capacidadMaxima) {
             throw new IllegalArgumentException("Capacidad máxima alcanzada");
         }
         this.objetos.add(objeto);
@@ -40,7 +40,7 @@ public class Inventario {
 
     public int consultarCapacidad() {
         int capacidadActual = 0;
-        for(Objeto objeto : objetos) {
+        for(Objeto objeto : this.objetos) {
             capacidadActual += objeto.getPeso();
         }
         return capacidadActual;

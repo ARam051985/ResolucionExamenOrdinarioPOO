@@ -15,6 +15,14 @@ public abstract class Personaje implements Ente {
     // Composición
     private Inventario inventario;
 
+    public Personaje(String nombre, int vidaActual, int vidaMaxima, int nivel) {
+        setNombre(nombre);
+        setVidaMaxima(vidaMaxima);
+        setVidaActual(vidaActual);
+        setNivel(nivel);
+        this.inventario = new Inventario(CAPACIDAD_MAXIMA_INVENTARIO_DEFECTO);
+    }
+
     public Personaje(String nombre, int vidaActual, int vidaMaxima, int nivel, int capacidadMaximaInventario) {
         setNombre(nombre);
         setVidaMaxima(vidaMaxima);
@@ -34,6 +42,10 @@ public abstract class Personaje implements Ente {
 
     @Override
     public int getNivel() {return this.nivel;}
+
+    public boolean tieneInventario() {
+        return this.inventario != null;
+    }
 
     public Inventario getInventario() throws IllegalArgumentException{
         if(this.inventario == null) {
