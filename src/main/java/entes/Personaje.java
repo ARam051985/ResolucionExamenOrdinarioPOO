@@ -69,10 +69,6 @@ public abstract class Personaje implements Ente {
         } else {
             this.vidaActual = vidaActual;
         }
-
-        if(this.vidaActual == 0 && this.inventario != null) {
-            this.inventario = null;
-        }
     }
 
     public void setVidaMaxima(int vidaMaxima) throws IllegalArgumentException {

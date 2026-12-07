@@ -33,7 +33,7 @@ public class Equipo {
         if(nombre == null || nombre.isBlank()) {
             throw new IllegalArgumentException("Nombre no válido");
         }
-        this.nombre = nombre;
+        this.nombre = nombre.trim();
     }
 
     public void anadirPersonaje(Personaje personaje) throws IllegalArgumentException {

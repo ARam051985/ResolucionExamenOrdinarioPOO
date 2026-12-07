@@ -38,6 +38,7 @@ public class Mazmorra {
     public Equipo getEquipo() {return this.equipo;}
     public List<Enemigo> getEnemigos() {return Collections.unmodifiableList(this.enemigos);}
     public List<Objeto> getObjetosEnSuelo() {return Collections.unmodifiableList(this.objetosEnSuelo);}
+    public List<RegistroCombate> getHistorialCombates() {return Collections.unmodifiableList(this.historialCombates);}
 
     // No hay setNombre() porque hay errores. Se valida en el constructor
 
@@ -63,11 +64,11 @@ public class Mazmorra {
 
                 usarPocionSiConviene(personaje);
 
-                Ente objetivoEnemigo = buscarPrimerEnemigoVivo();
+                Enemigo objetivoEnemigo = buscarPrimerEnemigoVivo();
                 if(objetivoEnemigo != null) {
                     int dano = ejecutarAtaque(personaje, objetivoEnemigo);
                     historialCombates.add(new RegistroCombate(ronda, personaje.getNombre(), objetivoEnemigo.getNombre(), dano));
-                    procesarCaidaEnemigo((Enemigo) objetivoEnemigo);
+                    procesarCaidaEnemigo(objetivoEnemigo);
                 }
             }
             if(!hayEnemigosVivos()) {
@@ -80,11 +81,11 @@ public class Mazmorra {
                     continue;
                 }
 
-                Ente objetivoPersonaje = buscarPrimerPersonajeVivo();
+                Personaje objetivoPersonaje = buscarPrimerPersonajeVivo();
                 if(objetivoPersonaje != null) {
                     int dano = ejecutarAtaque(enemigo, objetivoPersonaje);
                     historialCombates.add(new RegistroCombate(ronda, enemigo.getNombre(), objetivoPersonaje.getNombre(), dano));
-                    procesarCaidaPersonaje((Personaje) objetivoPersonaje);
+                    procesarCaidaPersonaje(objetivoPersonaje);
                 }
             }
             ronda++;
@@ -147,8 +148,5 @@ public class Mazmorra {
 
     private void procesarCaidaEnemigo(Enemigo enemigo) {
         // Los enemigos no tienen inventario ni tiran los objetos en el suelo
-        if(!enemigo.estaVivo()) {
-            enemigo.recibirDano(0);
-        }
     }
 }

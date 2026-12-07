@@ -32,7 +32,7 @@ public class Pocion extends Objeto {
             throw new IllegalArgumentException("Personaje muerto. Use otro");
         }
 
-        if(personaje.tieneInventario()) {
+        if(!personaje.tieneInventario()) {
             throw new IllegalArgumentException("El personaje no tiene inventario");
         }
 
