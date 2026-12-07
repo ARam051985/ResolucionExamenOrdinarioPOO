@@ -26,7 +26,7 @@ Hasta tres personajes pueden formar un Equipo para entrar a una Mazmorra. Un per
 
 **b) Personaje y Enemigo comparten varios atributos y comportamientos. ¿Propondría una jerarquía que los relacione? Decida, justifique con un criterio de herencia y señale qué elementos serían abstractos.**
 
-Propondría una superclase llamada "Ente" que englobe a las clases abstractas "Personaje" y "Enemigo". "Ente" es un Personaje, o también es un Enemigo. El elemento abstracto sería "atacar", ya que cada Ente realiza un ataque distinto (el Guerrero ataca con espadas, el Mago con hechizos, el Arquero con su nivel de puntería, etcétera). 
+Propondría una interfaz llamada "Ente" para que las implemente "Personaje" y "Enemigo". "Ente" es un Personaje, o también es un Enemigo. El elemento abstracto sería "atacar", ya que cada Ente realiza un ataque distinto (el Guerrero ataca con espadas, el Mago con hechizos, el Arquero con su nivel de puntería, etcétera). 
 
 **c) El enunciado tiene al menos una ambigüedad. Identifíquela, diga cómo la interpreta y cómo afecta su diseño.**
 
@@ -45,7 +45,7 @@ método sobrecargado señalado con una nota.
 - Justifique por qué eligió agregación o composición entre Inventario y Objeto.
 
 ### Diagrama UML
-(Aquí va a ir la imagen del diagrama UML)
+![DiagramaUML.jpg](docs/diagramas/DiagramaUML.jpg)
 
 ### Justificación de agregación entre Inventario y Objeto
 Si el inventario deja de existir, los objetos siguen existiendo (caen al suelo de mapa).
@@ -94,3 +94,13 @@ Al menos 4 pruebas que pasen, por ejemplo, puede probar:
 - Inventario rechaza un objeto que excede su capacidad; al eliminar al personaje, sus objetos pasan al suelo.
 - Equipo rechaza el cuarto miembro, permite el cambio de equipo y, al disolverse, conserva a los personajes.
 - Mazmorra registra correctamente atacante, objetivo y daño de un combate.
+
+## Capturas de pantalla de ejecución
+![1.png](docs/capturas/1.png)
+
+![2.png](docs/capturas/2.png)
+
+![3.png](docs/capturas/3.png)
+
+## Video explicativo
+Se adjunta un enlace de YouTube, el cual es un video explicativo acerca del videojuego desarrollado más la prueba de ejecución: https://youtu.be/2TaRSM7Jl-0
