@@ -95,12 +95,37 @@ Al menos 4 pruebas que pasen, por ejemplo, puede probar:
 - Equipo rechaza el cuarto miembro, permite el cambio de equipo y, al disolverse, conserva a los personajes.
 - Mazmorra registra correctamente atacante, objetivo y daño de un combate.
 
-## Capturas de pantalla de ejecución
+## Capturas de pantalla de ejecución (Main)
 ![1.png](docs/capturas/1.png)
 
 ![2.png](docs/capturas/2.png)
 
 ![3.png](docs/capturas/3.png)
+
+## Capturas de pantalla de ejecución de las pruebas unitarias
+### Prueba unitaria 1. ataquesRecursosRecibirDanoYPocion()
+Verifica los ataques con recursos, ataque será 0 cuando un mago no tiene maná o cuando el arquero no tenga flechas, recibirDano no baje de 0, y Pocion no supere la vida máxima.
+
+![PruebaUnitaria1.png](docs/capturas/PruebaUnitaria1.png)
+
+### Prueba unitaria 2.
+Verifica que el inventario rechace un objeto que excede su capacidad máxima y que al eliminar al personaje sus objetos pasen al suelo y el personaje quede sin inventario.
+
+![PruebaUnitaria2.png](docs/capturas/PruebaUnitaria2.png)
+
+### Prueba unitaria 3.
+Verifica que rechace un cuarto integrante, permita cambiar de equipo y conserve a los personajes al disolverse.
+
+![PruebaUnitaria3.png](docs/capturas/PruebaUnitaria3.png)
+
+### Prueba unitaria 4.
+Verifica que la mazmorra registre correctamente a los atacantes, a los objetivos y el daño en su historial de combates.
+
+![PruebaUnitaria4.png](docs/capturas/PruebaUnitaria4.png)
+
+### Todas las pruebas unitarias de un solo arranque
+![TodasLasPruebas.png](docs/capturas/TodasLasPruebas.png)
+
 
 ## Video explicativo
 Se adjunta un enlace de YouTube, el cual es un video explicativo acerca del videojuego desarrollado más la prueba de ejecución: https://youtu.be/2TaRSM7Jl-0
